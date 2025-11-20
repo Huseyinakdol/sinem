@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sinem için Mini Aşk Testi 💘</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+      background-image:
+        radial-gradient(circle at top left, rgba(255, 255, 255, 0.35), transparent 55%),
+        radial-gradient(circle at bottom right, rgba(255, 183, 197, 0.4), transparent 55%),
+        linear-gradient(135deg, rgba(255, 154, 158, 0.65), rgba(254, 207, 239, 0.75)),
+        url("sinem-nazligul.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+
+      position: relative;
+      overflow: hidden;
+      color: #4b1335;
+      cursor: default;
+    }
+
+    /* Arka plan kalpleri */
+    body::before,
+    body::after {
+      content: "❤ ❤ ❤ ❤ ❤ ❤ ❤ ❤ ❤ ❤";
+      position: absolute;
+      width: 200%;
+      left: -50%;
+      font-size: 2.2rem;
+      opacity: 0.18;
+      animation: floatHearts 18s linear infinite;
+      pointer-events: none;
+      text-align: center;
+      z-index: 1;
+    }
+
+    body::before { top: -10%; }
+    body::after  {
+      top: 60%;
+      animation-duration: 24s;
+      animation-direction: reverse;
+    }
+
+    @keyframes floatHearts {
+      0%   { transform: translateY(0); }
+      50%  { transform: translateY(-30px); }
+      100% { transform: translateY(0); }
+    }
+
+    .intro-screen,
+    .card {
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 24px;
+      padding: 32px 28px 26px;
+      max-width: 380px;
+      width: 90%;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.85);
+      box-shadow: 0 18px 40px rgba(188,46,94,0.45);
+      z-index: 5;
+      animation: popIn 0.7s ease;
+    }
+
+    @keyframes popIn {
+      from { opacity:0; transform:scale(0.9) translateY(20px); }
+      to   { opacity:1; transform:scale(1) translateY(0); }
+    }
+
+    .intro-screen {
+      animation: fadeIntro 1s ease forwards;
+    }
+
+    @keyframes fadeIntro {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hidden { display:none; }
+
+    h1 { font-size:1.7rem; margin-bottom:8px; }
+
+    .subtitle { margin-bottom:14px; color:#7c305a; line-height:1.4; }
+
+    .tiny-note { color:#8b3d63; font-size:0.8rem; }
+
+    .btn-row {
+      display:flex; 
+      justify-content:center;
+      gap:12px;
+      margin:18px 0;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border:none;
+      border-radius:999px;
+      padding:10px 22px;
+      font-size:1rem;
+      cursor:pointer;
+      font-weight:600;
+      transition:.2s;
+    }
+
+    .btn-yes {
+      background:linear-gradient(135deg,#ff4b8b,#ff7eb3);
+      color:white;
+      box-shadow:0 8px 18px rgba(255,75,139,0.5);
+    }
+
+    .btn-no {
+      background:#ffe4f0;
+      color:#b0194b;
+      box-shadow:0 6px 14px rgba(176,25,75,0.35);
+    }
+
+    .btn-outline {
+      background:transparent;
+      border:2px solid #ff4b8b;
+      color:#b0194b;
+      box-shadow:0 6px 14px rgba(176,25,75,0.25);
+    }
+
+    .btn-yes:hover,
+    .btn-no:hover,
+    .btn-outline:hover {
+      transform:translateY(-2px) scale(1.02);
+      box-shadow:0 10px 22px rgba(188,46,94,0.5);
+    }
+
+    .big-love { font-size:1.4rem; line-height:1.4; }
+
+    #message {
+      min-height:28px;
+      font-size:0.96rem;
+      color:#b0194b;
+    }
+
+    /* Konfeti + kalpler (final) */
+    .confetti-piece,
+    .heart-piece {
+      position: fixed;
+      top: -10px;
+      left: 0;
+      z-index: 3;
+      animation: fallConfetti linear forwards;
+      pointer-events: none;
+    }
+
+    .confetti-piece {
+      width:8px; height:14px; border-radius:2px;
+    }
+
+    .heart-piece { font-size:20px; }
+
+    @keyframes fallConfetti {
+      0% { transform: translateY(0) rotate(0deg); opacity:1; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity:0; }
+    }
+
+    .mini-heart {
+      position: fixed;
+      font-size:16px;
+      color:#ff4b8b;
+      pointer-events:none;
+      z-index:6;
+      animation: miniHeartUp 0.9s ease-out forwards;
+    }
+
+    @keyframes miniHeartUp {
+      0%   { transform: translateY(0); opacity:1; }
+      100% { transform: translateY(-60px); opacity:0; }
+    }
+
+    .love-text-animate {
+      animation: glowText 2.5s ease-in-out infinite;
+    }
+
+    @keyframes glowText {
+      0%   { text-shadow:0 0 0 rgba(255,255,255,0.6); transform:scale(1); }
+      50%  { text-shadow:0 0 16px rgba(255,255,255,0.9); transform:scale(1.03); }
+      100% { text-shadow:0 0 0 rgba(255,255,255,0.6); transform:scale(1); }
+    }
+
+    /* S ❤️ N logosu */
+    .sn-logo {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      width: 72px;
+      height: 72px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #fff, #ff9ab4);
+      box-shadow:0 8px 18px rgba(188,46,94,0.5);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color:#7c123a;
+      z-index:7;
+      border:2px solid rgba(255,255,255,0.9);
+      animation: logoSpin 5s linear infinite;
+    }
+
+    .sn-logo span {
+      text-align:center;
+      line-height:1.2;
+    }
+
+    @keyframes logoSpin {
+      0%   { transform:rotate(0deg); }
+      50%  { transform:rotate(3deg); }
+      100% { transform:rotate(0deg); }
+    }
+
+    /* Ortadaki BÜYÜK kalpli fotoğraf (final) */
+    .sinem-final {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -52%);
+      width: 340px;
+      height: 320px;
+      z-index: 4;
+      display: none;
+    }
+
+    .heart-big {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-45deg);
+    }
+
+    .heart-big::before,
+    .heart-big::after {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: #ff4b8b;
+      border-radius: 50%;
+      top: 0;
+      left: 0;
+      box-shadow:0 18px 40px rgba(188,46,94,0.7);
+      z-index: 1;
+    }
+
+    .heart-big::after {
+      left: auto;
+      right: 0;
+    }
+
+    .heart-big-photo {
+      position:absolute;
+      top:14%;
+      left:14%;
+      width:72%;
+      height:72%;
+      border-radius:50%;
+      overflow:hidden;
+      transform: rotate(45deg);
+      border:4px solid #fff;
+      z-index: 2;
+    }
+
+    .heart-big-photo img {
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    /* Köşelerdeki küçük kalpli fotolar */
+    .corner-heart {
+      position: fixed;
+      width: 240px;
+      height: 220px;
+      z-index: 6;
+      display:none;
+    }
+
+    .corner-heart-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-45deg);
+    }
+
+    .corner-heart-inner::before,
+    .corner-heart-inner::after {
+      content:"";
+      position:absolute;
+      width:100%;
+      height:100%;
+      background:#ff4b8b;
+      border-radius:50%;
+      top:0;
+      left:0;
+      box-shadow:0 10px 25px rgba(188,46,94,0.7);
+      z-index:1;
+    }
+
+    .corner-heart-inner::after {
+      left:auto;
+      right:0;
+    }
+
+    .corner-heart-photo {
+      position:absolute;
+      top:18%;
+      left:18%;
+      width:64%;
+      height:64%;
+      border-radius:50%;
+      overflow:hidden;
+      transform: rotate(45deg);
+      border:6px solid #fff;
+      z-index:2;
+    }
+
+    .corner-heart-photo img {
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    /* Her köşe için konumlar */
+    #heart-tl { left: 18px;  top: 110px; }
+    #heart-tr { right: 18px; top: 110px; }
+    #heart-bl { left: 18px;  bottom: 18px; }
+    #heart-br { right: 18px; bottom: 18px; }
+
+    /* Müzik butonu */
+    .music-btn {
+      position: fixed;
+      left: 16px;
+      bottom: 18px;
+      z-index:7;
+    }
+
+    /* Mouse kalp izi */
+    .trail-heart {
+      position: fixed;
+      font-size:14px;
+      pointer-events:none;
+      z-index:2;
+      animation: trailFade 0.7s ease-out forwards;
+    }
+
+    @keyframes trailFade {
+      0%   { opacity:0.8; transform:translateY(0); }
+      100% { opacity:0; transform:translateY(10px); }
+    }
+
+    @media (max-width: 480px) {
+      .sinem-final {
+        width: 270px;
+        height: 250px;
+      }
+      .corner-heart {
+        width:140px;
+        height:130px;
+      }
+      #heart-tl, #heart-tr { top: 90px; }
+      #heart-bl, #heart-br { bottom: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- S ❤️ N logosu -->
+  <div class="sn-logo">
+    <span>S ❤️<br> N</span>
+  </div>
+
+  <!-- Ortadaki büyük kalpli foto (final) -->
+  <div class="sinem-final" id="sinemFinal">
+    <div class="heart-big">
+      <div class="heart-big-photo">
+        <img src="sinem-nazligul.jpg" alt="Sinem">
+      </div>
+    </div>
+  </div>
+
+  <!-- Köşelerdeki kalpli fotolar -->
+  <div class="corner-heart" id="heart-tl">
+    <div class="corner-heart-inner">
+      <div class="corner-heart-photo">
+        <img src="sinem-nazligul.jpg" alt="Sinem">
+      </div>
+    </div>
+  </div>
+
+  <div class="corner-heart" id="heart-tr">
+    <div class="corner-heart-inner">
+      <div class="corner-heart-photo">
+        <img src="sinem-nazligul.jpg" alt="Sinem">
+      </div>
+    </div>
+  </div>
+
+  <div class="corner-heart" id="heart-bl">
+    <div class="corner-heart-inner">
+      <div class="corner-heart-photo">
+        <img src="sinem-nazligul.jpg" alt="Sinem">
+      </div>
+    </div>
+  </div>
+
+  <div class="corner-heart" id="heart-br">
+    <div class="corner-heart-inner">
+      <div class="corner-heart-photo">
+        <img src="sinem-nazligul.jpg" alt="Sinem">
+      </div>
+    </div>
+  </div>
+
+  <!-- Müzik -->
+  <div class="music-btn">
+    <button class="btn-outline" id="music-toggle">Müziği Başlat 🎵</button>
+    <audio id="bg-music" src="muzik.mp3" loop></audio>
+  </div>
+
+  <!-- Başlangıç -->
+  <div class="intro-screen" id="intro">
+    <div style="font-size:2.6rem; margin-bottom:6px;">💞</div>
+    <h1>Sinem için küçük bir test 💌</h1>
+    <p class="subtitle">
+      Sadece seni biraz gülümsetmek istedim...<br>
+      Bakalım <strong>Nazlıgül'ünü</strong> ne kadar seviyorsun? 🥺✨
+    </p>
+    <p class="tiny-note">Hazırlayan: <strong>Nazlıgül 💌</strong></p>
+    <div class="btn-row" style="margin-top:18px;">
+      <button class="btn-yes" id="start-btn">Başla 💘</button>
+    </div>
+  </div>
+
+  <!-- Test Kartı -->
+  <div class="card hidden" id="card">
+    <h1>Sinem için Mini Aşk Testi 💘</h1>
+    <p class="subtitle">Dürüst ol bak, kopya çekmek yok 🥺</p>
+
+    <p id="question-text">Beni seviyor musun, Sinem? 💕</p>
+
+    <!-- 1. AŞAMA: EVET / HAYIR -->
+    <div class="btn-row" id="yes-no-row">
+      <button class="btn-yes" id="yes-btn">Evet</button>
+      <button class="btn-no"  id="no-btn">Hayır</button>
+    </div>
+
+    <!-- 2. AŞAMA: AZ / ÇOK -->
+    <div id="love-level" class="hidden">
+      <div class="btn-row">
+        <button class="btn-no"  data-level="az">Az 🙄</button>
+        <button class="btn-yes" data-level="cok">Çok 😍</button>
+      </div>
+    </div>
+
+    <p id="message"></p>
+  </div>
+
+  <script>
+    const intro      = document.getElementById("intro");
+    const startBtn   = document.getElementById("start-btn");
+    const card       = document.getElementById("card");
+    const yesBtn     = document.getElementById("yes-btn");
+    const noBtn      = document.getElementById("no-btn");
+    const yesNoRow   = document.getElementById("yes-no-row");
+    const loveLevel  = document.getElementById("love-level");
+    const messageEl  = document.getElementById("message");
+    const questionEl = document.getElementById("question-text");
+    const sinemFinal = document.getElementById("sinemFinal");
+    const cornerHearts = document.querySelectorAll(".corner-heart");
+
+    const musicBtn = document.getElementById("music-toggle");
+    const bgMusic  = document.getElementById("bg-music");
+    let musicOn = false;
+
+    // Intro → Test
+    startBtn.onclick = () => {
+      intro.classList.add("hidden");
+      card.classList.remove("hidden");
+    };
+
+    // Müzik butonu
+    musicBtn.onclick = () => {
+      if (!bgMusic.src) return;
+      if (!musicOn) {
+        bgMusic.play().catch(() => {});
+        musicOn = true;
+        musicBtn.textContent = "Müziği Durdur ⏸️";
+      } else {
+        bgMusic.pause();
+        musicOn = false;
+        musicBtn.textContent = "Müziği Başlat 🎵";
+      }
+    };
+
+    // Hayır
+    noBtn.onclick = () => {
+      messageEl.textContent = "Bir daha düşün Sinem... emin misin? 💔";
+    };
+
+    // Evet → Az/Çok ekranı
+    yesBtn.onclick = (e) => {
+      messageEl.textContent = "";
+      createMiniHeartsFromButton(e.currentTarget);
+
+      yesNoRow.classList.add("hidden");
+      yesNoRow.style.display = "none";
+      loveLevel.classList.remove("hidden");
+      questionEl.textContent = "Ne kadar seviyorsun, Sinem? 💗";
+    };
+
+    // Az / Çok
+    loveLevel.onclick = (e) => {
+      const level = e.target.dataset.level;
+      if (!level) return;
+
+      if (level === "az") {
+        messageEl.textContent = 'Bence tekrar düşünmelisin... 😼💕';
+      } else {
+        finalScreen();
+      }
+    };
+
+    function finalScreen() {
+      questionEl.innerHTML = `
+        <span class="big-love love-text-animate">
+          Ben de seni çooook seviyorum, Sinem! ❤️<br><br>
+          <span style="font-size:0.95rem;">İyi ki varsın...<br><strong>Nazlıgül 💌</strong></span>
+        </span>
+      `;
+
+      loveLevel.classList.add("hidden");
+      loveLevel.style.display = "none";
+      yesNoRow.classList.add("hidden");
+      yesNoRow.style.display = "none";
+      messageEl.textContent = "";
+
+      // Ortadaki büyük kalp + köşe kalpleri göster
+      sinemFinal.style.display = "block";
+      cornerHearts.forEach(h => h.style.display = "block");
+
+      launchParty();
+    }
+
+    // Konfeti + kalpler
+    function launchParty() {
+      createConfetti(80);
+      createHearts(40);
+    }
+
+    function createConfetti(c) {
+      const colors = ["#ff4b8b","#ffcf56","#7dd3fc","#a855f7","#22c55e"];
+      for (let i=0; i<c; i++){
+        const el = document.createElement("div");
+        el.className = "confetti-piece";
+        el.style.left = Math.random()*100+"vw";
+        el.style.animationDuration = (Math.random()*1.5+2)+"s";
+        el.style.background = colors[Math.floor(Math.random()*colors.length)];
+        document.body.appendChild(el);
+        setTimeout(()=>el.remove(),4000);
+      }
+    }
+
+    function createHearts(c) {
+      for (let i=0; i<c; i++){
+        const el = document.createElement("div");
+        el.className = "heart-piece";
+        el.textContent = "❤️";
+        el.style.left = Math.random()*100+"vw";
+        el.style.fontSize = (Math.random()*10+18)+"px";
+        el.style.animationDuration = (Math.random()*1.5+2.5)+"s";
+        document.body.appendChild(el);
+        setTimeout(()=>el.remove(),4500);
+      }
+    }
+
+    // Evet butonundan çıkan mini kalpler
+    function createMiniHeartsFromButton(btn) {
+      const rect = btn.getBoundingClientRect();
+      const centerX = rect.left + rect.width/2;
+      const centerY = rect.top + rect.height/2;
+      for (let i = 0; i < 8; i++) {
+        const h = document.createElement("div");
+        h.className = "mini-heart";
+        h.textContent = "💗";
+        const offsetX = (Math.random() - 0.5) * 60;
+        const offsetY = (Math.random() - 0.5) * 20;
+        h.style.left = (centerX + offsetX) + "px";
+        h.style.top = (centerY + offsetY) + "px";
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 900);
+      }
+    }
+
+    // Mouse kalp izi
+    let lastTrailTime = 0;
+    document.addEventListener("mousemove", (e) => {
+      const now = Date.now();
+      if (now - lastTrailTime < 50) return;
+      lastTrailTime = now;
+
+      const th = document.createElement("div");
+      th.className = "trail-heart";
+      th.textContent = "💖";
+      th.style.left = e.clientX + "px";
+      th.style.top = e.clientY + "px";
+      document.body.appendChild(th);
+      setTimeout(() => th.remove(), 700);
+    });
+  </script>
+</body>
+</html>
